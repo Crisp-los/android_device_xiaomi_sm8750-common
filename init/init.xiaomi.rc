@@ -24,3 +24,21 @@ on boot
 on post-fs-data
     # The camera provider's offline logger expects this directory to exist
     mkdir /data/vendor/camera/offlinelog 0770 cameraserver camera
+
+# Fingerprint
+on fs
+    # Calibration data of the ultrasonic fingerprint sensor
+    mkdir /mnt/vendor/persist/fingerprint 0770 system system
+    mkdir /mnt/vendor/persist/fingerprint/meta 0770 system system
+
+on boot
+    # Finger state lines of the fingerprint driver, used by the UDFPS handler
+    chown system system /sys/bus/platform/devices/soc:xiaomi_fingerprint/fingerdown
+    chmod 0660 /sys/bus/platform/devices/soc:xiaomi_fingerprint/fingerdown
+    chown system system /sys/bus/platform/devices/soc:xiaomi_fingerprint/intr2
+    chmod 0660 /sys/bus/platform/devices/soc:xiaomi_fingerprint/intr2
+
+on post-fs-data
+    # Sensor debug data
+    mkdir /data/vendor/fpdump 0770 system system
+    mkdir /data/vendor/fpdump/qfs4008 0770 system system

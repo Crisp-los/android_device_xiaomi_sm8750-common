@@ -32,3 +32,7 @@ add_service(hal_fingerprint_default, hal_xiaomi_fingerprint_service)
 
 # Performance boosts while capturing
 hal_client_domain(hal_fingerprint_default, vendor_hal_perf)
+
+# Sensor debug dumps written into the directory prepared by init.xiaomi.rc
+allow hal_fingerprint_default vendor_fingerprint_data_file:dir { rw_dir_perms create_dir_perms };
+allow hal_fingerprint_default vendor_fingerprint_data_file:file create_file_perms;
