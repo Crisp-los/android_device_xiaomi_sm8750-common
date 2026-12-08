@@ -412,7 +412,6 @@ PRODUCT_COPY_FILES += \
 
 # Xiaomi analytics
 PRODUCT_PACKAGES += \
-    libmisight \
     libxlog
 
 # XiaomiParts

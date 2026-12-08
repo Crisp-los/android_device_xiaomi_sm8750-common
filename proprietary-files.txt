@@ -1245,3 +1245,7 @@ vendor/lib64/vendor.qti.hardware.wifidisplaysessionl@1.0-halimpl.so
 
 # Xiaomi
 vendor/lib64/vendor.xiaomi.hardware.aidl.mtdservice-V1-ndk_platform.so
+
+# Xiaomi event runtime
+vendor/lib64/libmisight.so
+vendor/lib64/libjsoncpp.so:vendor/lib64/libjsoncpp_misight.so;FIX_SONAME

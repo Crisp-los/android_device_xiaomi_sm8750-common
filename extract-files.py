@@ -66,6 +66,10 @@ def xiaomi_audio_aidl_fixup() -> blob_fixup:
 
 
 blob_fixups: blob_fixups_user_type = {
+    # Audio blobs inline MiEvent's access to JsonEventData. Keep the stock
+    # implementation and its matching JSON ABI instead of an empty shim.
+    'vendor/lib64/libmisight.so': blob_fixup()
+        .replace_needed('libjsoncpp.so', 'libjsoncpp_misight.so'),
     # Xiaomi's libaudioroute_ext reads audio_route's internal structures,
     # whose layout changed in Android 16. Keep the whole prebuilt audio route
     # stack, which shares audio_route objects, on the Android 14 library.
