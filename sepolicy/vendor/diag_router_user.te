@@ -1,0 +1,22 @@
+# Stock libdiag and IMS require the AIDL router in user builds.
+ifelse(target_build_variant, `user', `
+    type vendor_diag-router, domain;
+    type vendor_diag-router_exec, exec_type, vendor_file_type, file_type;
+    type vendor_hal_diaghal_service, hal_service_type, protected_service, service_manager_type;
+    init_daemon_domain(vendor_diag-router)
+    hal_server_domain(vendor_diag-router, vendor_hal_diaghal)
+    hal_client_domain(vendor_diag-router, hal_allocator)
+    hal_attribute_service(vendor_hal_diaghal, vendor_hal_diaghal_service)
+    binder_call(vendor_hal_diaghal_client, vendor_hal_diaghal_server)
+    binder_call(vendor_hal_diaghal_server, vendor_hal_diaghal_client)
+    binder_call(vendor_hal_diaghal_server, servicemanager)
+    r_dir_file(vendor_diag-router, vendor_sysfs_soc)
+    allow vendor_diag-router functionfs:dir r_dir_perms;
+    allow vendor_diag-router functionfs:file rw_file_perms;
+    allowxperm vendor_diag-router functionfs:file ioctl FUNCTIONFS_ENDPOINT_DESC;
+    allow vendor_diag-router self:qipcrtr_socket create_socket_perms_no_ioctl;
+    allow vendor_diag-router vendor_mhi_diag_device:chr_file rw_file_perms;
+    allow vendor_diag-router self:netlink_kobject_uevent_socket create_socket_perms_no_ioctl;
+    allow vendor_diag-router self:capability kill;
+    allow vendor_diag-router kmsg_device:chr_file { getattr open write };
+')

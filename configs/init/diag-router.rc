@@ -1,0 +1,7 @@
+# Match the stock router credentials without enabling USB diagnostic logging.
+service vendor.diag-router /vendor/bin/diag-router
+    class hal
+    user system
+    group system
+    capabilities KILL
+    interface aidl vendor.qti.diaghal.Idiag/default

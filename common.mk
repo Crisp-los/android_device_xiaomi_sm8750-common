@@ -426,3 +426,7 @@ PRODUCT_PACKAGES += \
 
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/xiaomi/sm8750-common/sm8750-common-vendor.mk)
+
+# IMS clients require the AIDL diagnostic router on production builds too.
+PRODUCT_COPY_FILES += \
+    device/xiaomi/sm8750-common/configs/init/diag-router.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/diag-router.rc

@@ -1,0 +1,4 @@
+# Qualcomm otherwise enables diagnostic clients only on debug builds.
+# The stock IMS video daemon initializes libdiag before registering its service.
+hal_client_domain(vendor_imsvtdaemon, vendor_hal_diaghal)
+hal_client_domain(vendor_qtelephony, vendor_hal_diaghal)

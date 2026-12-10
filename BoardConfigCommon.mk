@@ -232,3 +232,6 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Include the proprietary files BoardConfig.
 include vendor/xiaomi/sm8750-common/BoardConfigVendor.mk
+
+# Context generators do not define target_build_variant like policy.conf does.
+BOARD_SEPOLICY_M4DEFS += xiaomi_diag_user_build=$(if $(filter user,$(TARGET_BUILD_VARIANT)),true,false)

@@ -7,3 +7,7 @@ vendor.xiaomi.hardware.misys.common.IMiSysImpl/default                   u:objec
 vendor.xiaomi.hardware.quickcamera.IQuickCameraService/default           u:object_r:hal_quickcamera_service:s0
 vendor.xiaomi.hw.touchfeature.ITouchFeature/default                      u:object_r:hal_touchfeature_xiaomi_service:s0
 vendor.xiaomi.sensor.citsensorservice.ICitSensorService/default          u:object_r:hal_citsensorservice_xiaomi_service:s0
+
+ifelse(xiaomi_diag_user_build, `true', `
+vendor.qti.diaghal.Idiag/default u:object_r:vendor_hal_diaghal_service:s0
+')
