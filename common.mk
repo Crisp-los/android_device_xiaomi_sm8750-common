@@ -112,6 +112,7 @@ PRODUCT_COPY_FILES += \
 
 # Context Hub
 PRODUCT_COPY_FILES += \
+    device/xiaomi/sm8750-common/configs/init/android.hardware.contexthub-service.qmi.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.contexthub-service.qmi.rc \
     frameworks/native/data/etc/android.hardware.context_hub.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/android.hardware.context_hub.xml
 
 # Dalvik
