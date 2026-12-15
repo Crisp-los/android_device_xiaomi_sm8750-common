@@ -12,3 +12,8 @@ persist.vendor.ssr.restart_level=ALL_ENABLE
 
 # Widevine
 vendor.wv.oemcrypto.debug.enable_prov40=true
+
+# Stock display baseline
+vendor.display.disable_cwb_call=1
+vendor.display.enable_cwb_notify_sensor=0
+debug.sf.set_idle_timer_ms=110

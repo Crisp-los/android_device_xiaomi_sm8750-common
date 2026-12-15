@@ -170,3 +170,6 @@ vendor.wv.oemcrypto.debug.enable_hlos_data_path=true
 
 # WiFi
 wifi.aware.interface=wifi-aware0
+
+# Stock display baseline
+debug.sf.enable_vrr_config=1

@@ -11,3 +11,7 @@ vendor.xiaomi.sensor.citsensorservice.ICitSensorService/default          u:objec
 ifelse(xiaomi_diag_user_build, `true', `
 vendor.qti.diaghal.Idiag/default u:object_r:vendor_hal_diaghal_service:s0
 ')
+
+# Stock Haotian display integration
+vendor.xiaomi.hardware.display.mihwcextension.IMiHwcExtension/default       u:object_r:vendor_hal_hwcextension_xiaomi_service:s0
+vendor.xiaomi.hardware.displayfeature_aidl.IDisplayFeature/default       u:object_r:vendor_hal_displayfeature_xiaomi_service:s0

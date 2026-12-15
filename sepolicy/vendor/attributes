@@ -2,3 +2,8 @@ hal_attribute(citsensorservice_xiaomi)
 hal_attribute(micharge_xiaomi)
 hal_attribute(misys_xiaomi)
 hal_attribute(touchfeature_xiaomi)
+
+# Stock Haotian display integration
+attribute vendor_hal_displayfeature_xiaomi;
+attribute vendor_hal_displayfeature_xiaomi_client;
+attribute vendor_hal_displayfeature_xiaomi_server;

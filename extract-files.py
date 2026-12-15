@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+from copy import deepcopy
+
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -66,6 +68,20 @@ def xiaomi_audio_aidl_fixup() -> blob_fixup:
 
 
 blob_fixups: blob_fixups_user_type = {
+    (
+        'odm/lib64/libmiXmlParser.so',
+        'odm/lib64/hw/displayfeature.default.so',
+    ): blob_fixup()
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
+
+    (
+        'vendor/bin/hw/vendor.qti.hardware.display.composer-service',
+        'vendor/lib64/libsdmclient.so',
+    ): blob_fixup()
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
+    'vendor/lib64/libtinyxmlQ.so': blob_fixup()
+        .binary_regex_replace(b'libtinyxml2.so\x00', b'libtinyxmlQ.so\x00'),
+
     # Audio blobs inline MiEvent's access to JsonEventData. Keep the stock
     # implementation and its matching JSON ABI instead of an empty shim.
     'vendor/lib64/libmisight.so': blob_fixup()
@@ -168,6 +184,63 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libwfdmmsrc_proprietary.so': xiaomi_audio_aidl_fixup()
         .replace_needed('android.media.audio.common.types-V2-ndk.so', 'android.media.audio.common.types-V3-ndk.so'),
 }  # fmt: skip
+
+# Keep stock display libraries private instead of overriding source modules.
+_display_expanded_fixups = {}
+for _paths, _fixup in blob_fixups.items():
+    for _path in (_paths if isinstance(_paths, tuple) else (_paths,)):
+        _display_expanded_fixups[_path] = deepcopy(_fixup)
+_display_fixup = _display_expanded_fixups.get('vendor/bin/displayfeature', blob_fixup())
+_display_fixup.replace_needed('libtflite.so', 'libtflite_xiaomi.so')
+_display_expanded_fixups['vendor/bin/displayfeature'] = _display_fixup
+_display_fixup = _display_expanded_fixups.get('vendor/lib64/vendor.qti.hardware.display.composer3-V1-ndk_xiaomi.so', blob_fixup())
+_display_fixup.fix_soname()
+_display_expanded_fixups['vendor/lib64/vendor.qti.hardware.display.composer3-V1-ndk_xiaomi.so'] = _display_fixup
+_display_fixup = _display_expanded_fixups.get('vendor/lib64/libtflite_xiaomi.so', blob_fixup())
+_display_fixup.replace_needed('libtextclassifier_hash.so', 'libtextclassifier_hash_xiaomi.so')
+_display_fixup.fix_soname()
+_display_expanded_fixups['vendor/lib64/libtflite_xiaomi.so'] = _display_fixup
+_display_fixup = _display_expanded_fixups.get('vendor/lib64/libtextclassifier_hash_xiaomi.so', blob_fixup())
+_display_fixup.fix_soname()
+_display_expanded_fixups['vendor/lib64/libtextclassifier_hash_xiaomi.so'] = _display_fixup
+_display_fixup = _display_expanded_fixups.get('vendor/bin/hw/vendor.qti.hardware.display.composer-service', blob_fixup())
+_display_fixup.replace_needed('vendor.qti.hardware.display.composer3-V1-ndk.so', 'vendor.qti.hardware.display.composer3-V1-ndk_xiaomi.so')
+_display_expanded_fixups['vendor/bin/hw/vendor.qti.hardware.display.composer-service'] = _display_fixup
+
+# Private stock TFLite dependencies.
+_display_expanded_fixups.setdefault('vendor/lib64/libtflite_xiaomi.so', blob_fixup()).replace_needed('libruy.so', 'libruy_xiaomi.so')
+_display_expanded_fixups['vendor/lib64/libruy_xiaomi.so'] = blob_fixup().fix_soname()
+
+# Private stock Sensors V2 dependencies.
+_display_expanded_fixups.setdefault('odm/lib64/libdither.so', blob_fixup()).replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V2-ndk_xiaomi.so')
+_display_expanded_fixups.setdefault('odm/lib64/libmiSensorCtrl.so', blob_fixup()).replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V2-ndk_xiaomi.so')
+_display_expanded_fixups.setdefault('odm/lib64/libvideomode.so', blob_fixup()).replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V2-ndk_xiaomi.so')
+_display_expanded_fixups.setdefault('odm/lib64/libpaperMode.so', blob_fixup()).replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V2-ndk_xiaomi.so')
+_display_expanded_fixups.setdefault('odm/lib64/librhytheyecare.so', blob_fixup()).replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V2-ndk_xiaomi.so')
+_display_expanded_fixups.setdefault('odm/lib64/libhistprocess.so', blob_fixup()).replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V2-ndk_xiaomi.so')
+_display_expanded_fixups.setdefault('odm/lib64/libsdr2hdr.so', blob_fixup()).replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V2-ndk_xiaomi.so')
+_display_expanded_fixups.setdefault('odm/lib64/libcolortempmode.so', blob_fixup()).replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V2-ndk_xiaomi.so')
+_display_expanded_fixups.setdefault('odm/lib64/libflatmode.so', blob_fixup()).replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V2-ndk_xiaomi.so')
+_display_expanded_fixups.setdefault('odm/lib64/libtruetone.so', blob_fixup()).replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V2-ndk_xiaomi.so')
+_display_expanded_fixups.setdefault('odm/lib64/libmiBrightness.so', blob_fixup()).replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V2-ndk_xiaomi.so')
+_display_expanded_fixups.setdefault('odm/lib64/libdynamicelvss.so', blob_fixup()).replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V2-ndk_xiaomi.so')
+_display_expanded_fixups.setdefault('odm/lib64/libsre.so', blob_fixup()).replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V2-ndk_xiaomi.so')
+_display_expanded_fixups.setdefault('odm/lib64/libadaptivehdr.so', blob_fixup()).replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V2-ndk_xiaomi.so')
+_display_expanded_fixups.setdefault('odm/lib64/hw/displayfeature.default.so', blob_fixup()).replace_needed('android.hardware.sensors-V2-ndk.so', 'android.hardware.sensors-V2-ndk_xiaomi.so')
+_display_expanded_fixups['vendor/lib64/android.hardware.sensors-V2-ndk_xiaomi.so'] = blob_fixup().fix_soname()
+
+# Private stock DisplayFeature dependencies.
+_display_expanded_fixups.setdefault('vendor/lib64/libsdmclient.so', blob_fixup()).replace_needed('vendor.xiaomi.hardware.displayfeature@1.0.so', 'vendor.xiaomi.hardware.displayfeature@1.0_xiaomi.so')
+_display_expanded_fixups.setdefault('vendor/lib64/libsdmcore.so', blob_fixup()).replace_needed('vendor.xiaomi.hardware.displayfeature@1.0.so', 'vendor.xiaomi.hardware.displayfeature@1.0_xiaomi.so')
+_display_expanded_fixups.setdefault('vendor/lib64/libsdmdal.so', blob_fixup()).replace_needed('vendor.xiaomi.hardware.displayfeature@1.0.so', 'vendor.xiaomi.hardware.displayfeature@1.0_xiaomi.so')
+_display_expanded_fixups.setdefault('vendor/lib64/libdfintf.so', blob_fixup()).replace_needed('vendor.xiaomi.hardware.displayfeature@1.0.so', 'vendor.xiaomi.hardware.displayfeature@1.0_xiaomi.so')
+_display_expanded_fixups.setdefault('vendor/bin/hw/vendor.qti.hardware.display.composer-service', blob_fixup()).replace_needed('vendor.xiaomi.hardware.displayfeature@1.0.so', 'vendor.xiaomi.hardware.displayfeature@1.0_xiaomi.so')
+_display_expanded_fixups['vendor/lib64/vendor.xiaomi.hardware.displayfeature@1.0_xiaomi.so'] = blob_fixup().fix_soname()
+
+# Private stock Allocator dependencies.
+_display_expanded_fixups.setdefault('odm/lib64/hw/displayfeature.default.so', blob_fixup()).replace_needed('vendor.qti.hardware.display.allocator@3.0.so', 'vendor.qti.hardware.display.allocator@3.0_xiaomi.so')
+_display_expanded_fixups['vendor/lib64/vendor.qti.hardware.display.allocator@3.0_xiaomi.so'] = blob_fixup().fix_soname()
+blob_fixups = _display_expanded_fixups
 
 module = ExtractUtilsModule(
     'sm8750-common',

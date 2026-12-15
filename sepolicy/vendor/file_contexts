@@ -45,3 +45,9 @@
 ifelse(xiaomi_diag_user_build, `true', `
 /vendor/bin/diag-router u:object_r:vendor_diag-router_exec:s0
 ')
+
+# Stock Haotian display integration
+/(vendor|system/vendor)/bin/displayfeature u:object_r:vendor_displayfeature_exec:s0
+/(vendor|system/vendor)/bin/hw/vendor\.xiaomi\.hardware\.displayfeature_aidl-service u:object_r:vendor_hal_displayfeature_xiaomi_default_exec:s0
+/dev/mi_display/disp_log u:object_r:vendor_displaylog_device:s0
+/sys/devices/virtual/mi_display/disp_feature/disp-DSI-+[0-1](/.*)? u:object_r:vendor_sysfs_displayfeature:s0
